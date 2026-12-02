@@ -1,8 +1,9 @@
 ﻿using MediatR;
+using Products.Application.Products.DTOs.Responses;
 
 namespace Products.Application.Products.AddProduct
 {
-    public record AddProductCommand : IRequest<int>
+    public record AddProductCommand : IRequest<AddProductResponseDto>
     {
         public int? SupplierId { get; init; }
         public int? CategoryId { get; init; }
