@@ -6,12 +6,14 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Orders.Application.Abstraction.Repositories;
 using Orders.Application.Orders;
+using Orders.Application.Orders.CancelOrder;
 using Orders.Application.Orders.PlaceOrder;
 using Orders.Application.Orders.ShipOrder;
 using Orders.Infrastructure.Repositories;
 using Products.Application.Abstraction.Repositories;
 using Products.Application.Products;
 using Products.Application.Products.AddProduct;
+using Products.Application.Products.IncreaseStock;
 using Products.Application.Products.ReduceStock;
 using Products.Application.Products.UpdateProductPrice;
 using Products.Application.Products.UpdateProductStock;
@@ -52,6 +54,7 @@ builder.Services.AddTransient<IDbConnection>(sp =>
 
 //Products
 builder.Services.AddScoped<IValidator<AddProductCommand>, AddProductValidator>();
+builder.Services.AddScoped<IValidator<IncreaseStockCommand>, IncreaseStockValidator>();
 builder.Services.AddScoped<IValidator<ReduceStockCommand>, ReduceStockValidator>();
 builder.Services.AddScoped<IValidator<UpdateProductPriceCommand>, UpdateProductPriceValidator>();
 builder.Services.AddScoped<IValidator<UpdateProductStockCommand>, UpdateProductStockValidator>();
@@ -59,6 +62,7 @@ builder.Services.AddScoped<IValidator<UpdateProductStockCommand>, UpdateProductS
 //Orders
 builder.Services.AddScoped<IValidator<PlaceOrderCommand>, PlaceOrderValidator>();
 builder.Services.AddScoped<IValidator<ShipOrderCommand>, ShipOrderValidator>();
+builder.Services.AddScoped<IValidator<CancelOrderCommand>, CancelOrderValidator>();
 
 builder.Services.AddScoped<IInventoryService, InventoryService>();
 
