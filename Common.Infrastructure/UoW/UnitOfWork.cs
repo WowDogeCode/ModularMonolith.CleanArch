@@ -7,7 +7,7 @@ namespace Common.Infrastructure.UoW
     {
         private readonly ApplicationDbContext _context;
         private IDbContextTransaction? _transaction;
-        public UnitOfWork(ApplicationDbContext context, IDbContextTransaction? transaction = null)
+        public UnitOfWork(ApplicationDbContext context)
         {
             _context = context;
             _transaction = null;
