@@ -41,7 +41,7 @@ namespace Orders.Application.Orders.PlaceOrder
 
             RuleFor(x => x.Freight)
                 .GreaterThan(0)
-                .WithMessage("Freight cannot be less than 0");
+                .WithMessage("Freight cannot be less than or equal to 0");
 
             RuleFor(x => x.ShipName)
                 .Length(1, 100)
