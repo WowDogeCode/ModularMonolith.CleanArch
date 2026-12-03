@@ -49,7 +49,7 @@ namespace Orders.Application.Orders.PlaceOrder
                 request.ShipCity, request.ShipRegion, request.ShipPostalCode, request.ShipCountry,
                 orderDetails);
 
-                await _orderRepository.AddAsync(orderToAdd);
+                await _orderRepository.AddAsync(orderToAdd, cancellationToken);
 
                 foreach (var item in productsInventoryInfo)
                 {

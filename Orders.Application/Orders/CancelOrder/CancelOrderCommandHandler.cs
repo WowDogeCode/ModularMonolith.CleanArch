@@ -37,7 +37,7 @@ namespace Orders.Application.Orders.CancelOrder
                 throw new ValidationException(validationResult.Errors);
             }
 
-            var order = await _orderRepository.GetByIdAsync(request.OrderId);
+            var order = await _orderRepository.GetByIdAsync(request.OrderId, cancellationToken);
 
             if (order is null)
             {

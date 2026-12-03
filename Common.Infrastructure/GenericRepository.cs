@@ -11,22 +11,22 @@ namespace Common.Infrastructure
             _context = context;
         }
 
-        public async Task AddAsync(T entity)
+        public async Task AddAsync(T entity, CancellationToken cancellationToken)
         {
-            await _context.AddAsync(entity);
+            await _context.AddAsync(entity, cancellationToken);
         }
-        public async Task DeleteAsync(int entityId)
+        public async Task DeleteAsync(int entityId, CancellationToken cancellationToken)
         {
-            T? entityToDelete = await _context.FindAsync<T>(entityId);
+            T? entityToDelete = await _context.FindAsync<T>(entityId, cancellationToken);
 
             if (entityToDelete != null)
             {
                 _context.Remove(entityToDelete);
             }
         }
-        public async Task<T?> GetByIdAsync(int entityId)
+        public async Task<T?> GetByIdAsync(int entityId, CancellationToken cancellationToken)
         {
-            T? entity = await _context.Set<T>().FindAsync(entityId);
+            T? entity = await _context.Set<T>().FindAsync(entityId, cancellationToken);
 
             return entity;
         }
@@ -36,7 +36,7 @@ namespace Common.Infrastructure
 
             return entity;
         }
-        public Task UpdateAsync(T entity)
+        public Task UpdateAsync(T entity, CancellationToken cancellationToken)
         {
             _context.Update(entity);
 

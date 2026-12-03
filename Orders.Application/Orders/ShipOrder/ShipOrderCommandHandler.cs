@@ -26,7 +26,7 @@ namespace Orders.Application.Orders.ShipOrder
             if (!validationResult.IsValid)
                 throw new ValidationException(validationResult.Errors);
             
-            Order? order = await _orderRepository.GetByIdAsync(request.OrderId);
+            Order? order = await _orderRepository.GetByIdAsync(request.OrderId, cancellationToken);
 
             if (order == null)
                 throw new Exception("Order not found");

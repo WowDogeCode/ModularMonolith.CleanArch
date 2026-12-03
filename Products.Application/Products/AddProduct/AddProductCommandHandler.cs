@@ -41,8 +41,8 @@ namespace Products.Application.Products.AddProduct
                 unitPrice: request.UnitPrice
             );
 
-            await _productRepository.AddAsync(productToAdd).ConfigureAwait(false);
-            await _unitOfWork.CommitAsync().ConfigureAwait(false);
+            await _productRepository.AddAsync(productToAdd, cancellationToken).ConfigureAwait(false);
+            await _unitOfWork.CommitAsync(cancellationToken).ConfigureAwait(false);
 
             return new AddProductResponseDto
             {

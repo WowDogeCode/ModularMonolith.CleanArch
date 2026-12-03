@@ -23,7 +23,7 @@ namespace Products.Application.Products.IncreaseStock
                 throw new ValidationException(validationResult.Errors);
             }
 
-            var product = await _productRepository.GetByIdAsync(request.ProductId).ConfigureAwait(false);
+            var product = await _productRepository.GetByIdAsync(request.ProductId, cancellationToken).ConfigureAwait(false);
 
             if (product is null)
             {

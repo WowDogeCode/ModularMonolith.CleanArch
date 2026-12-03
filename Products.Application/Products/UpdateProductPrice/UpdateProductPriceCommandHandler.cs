@@ -26,7 +26,7 @@ namespace Products.Application.Products.UpdateProductPrice
                 throw new ValidationException(validationResult.Errors);
             }
 
-            var product = await _productRepository.GetByIdAsync(request.ProductId);
+            var product = await _productRepository.GetByIdAsync(request.ProductId, cancellationToken);
 
             if (product == null)
             {
