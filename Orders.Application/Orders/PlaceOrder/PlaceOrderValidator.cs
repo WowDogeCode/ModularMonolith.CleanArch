@@ -16,7 +16,7 @@ namespace Orders.Application.Orders.PlaceOrder
             RuleFor(x => x.CustomerId)
                 .NotEmpty()
                 .When(x => x.CustomerId != null)
-                .WithMessage("Customer id must be longer than 0 character");
+                .WithMessage("Customer id cannot be empty");
 
             RuleFor(x => x.EmployeeId)
                 .GreaterThan(0)
