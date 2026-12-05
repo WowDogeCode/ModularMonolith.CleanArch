@@ -23,16 +23,16 @@ namespace Orders.Application.Orders.PlaceOrder
 
         public async Task<PlaceOrderResponseDto> Handle(PlaceOrderCommand request, CancellationToken cancellationToken)
         {
-            var validationResult = await _validator.ValidateAsync(request, cancellationToken);
+            var validationResult = await _validator.ValidateAsync(request, cancellationToken).ConfigureAwait(false);
 
             if (!validationResult.IsValid)
                 throw new ValidationException(validationResult.Errors);
 
-            await _unitOfWork.BeginTransactionAsync(cancellationToken);
+            await _unitOfWork.BeginTransactionAsync(cancellationToken).ConfigureAwait(false);
 
             var orderDetails = request.OrderDetails.Select(dto => new OrderDetail(dto.ProductId, dto.UnitPrice, dto.Quantity, dto.Discount)).ToList();
 
-            var productsInventoryInfo = await _inventoryService.GetProductInventorySnapshotsAsync(orderDetails.Select(od => od.ProductId).ToList(), cancellationToken);
+            var productsInventoryInfo = await _inventoryService.GetProductInventorySnapshotsAsync(orderDetails.Select(od => od.ProductId).ToList(), cancellationToken).ConfigureAwait(false);
 
             if (productsInventoryInfo.Any(x => x.Discontinued == true))
                 throw new ValidationException("One or more products are discontinued and cannot be ordered");
@@ -49,7 +49,7 @@ namespace Orders.Application.Orders.PlaceOrder
                 request.ShipCity, request.ShipRegion, request.ShipPostalCode, request.ShipCountry,
                 orderDetails);
 
-                await _orderRepository.AddAsync(orderToAdd, cancellationToken);
+                await _orderRepository.AddAsync(orderToAdd, cancellationToken).ConfigureAwait(false);
 
                 foreach (var item in productsInventoryInfo)
                 {
@@ -77,7 +77,7 @@ namespace Orders.Application.Orders.PlaceOrder
                         throw new ValidationException($"Failed to reserve stock for product {item.ProductName}. Please try again.");
                 }
 
-                await _unitOfWork.CommitAsync(cancellationToken);
+                await _unitOfWork.CommitAsync(cancellationToken).ConfigureAwait(false);
 
                 return new PlaceOrderResponseDto
                 {
@@ -90,7 +90,7 @@ namespace Orders.Application.Orders.PlaceOrder
             }
             catch (Exception)
             {
-                await _unitOfWork.RollbackTransactionAsync(cancellationToken);
+                await _unitOfWork.RollbackTransactionAsync(cancellationToken).ConfigureAwait(false);
                 throw;
             }
         }

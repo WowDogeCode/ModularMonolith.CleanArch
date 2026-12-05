@@ -30,14 +30,14 @@ namespace Orders.Application.Orders.CancelOrder
         }
         public async Task<CancelOrderResponseDto> Handle(CancelOrderCommand request, CancellationToken cancellationToken)
         {
-            var validationResult = await _validator.ValidateAsync(request, cancellationToken);
+            var validationResult = await _validator.ValidateAsync(request, cancellationToken).ConfigureAwait(false);
 
             if (validationResult.IsValid is false)
             {
                 throw new ValidationException(validationResult.Errors);
             }
 
-            var order = await _orderRepository.GetByIdAsync(request.OrderId, cancellationToken);
+            var order = await _orderRepository.GetByIdAsync(request.OrderId, cancellationToken).ConfigureAwait(false);
 
             if (order is null)
             {
@@ -59,7 +59,7 @@ namespace Orders.Application.Orders.CancelOrder
 
             foreach (var orderDetail in order.OrderDetails)
             {
-                bool response = await _inventoryService.IncreaseStockAsync(orderDetail.ProductId, orderDetail.Quantity, cancellationToken);
+                bool response = await _inventoryService.IncreaseStockAsync(orderDetail.ProductId, orderDetail.Quantity, cancellationToken).ConfigureAwait(false);
 
                 if (response is false)
                 {
@@ -69,7 +69,7 @@ namespace Orders.Application.Orders.CancelOrder
 
             DateTime cancelledDate = order.CancelOrder();
 
-            await _unitOfWork.CommitAsync(cancellationToken);
+            await _unitOfWork.CommitAsync(cancellationToken).ConfigureAwait(false);
 
             return new CancelOrderResponseDto
             {

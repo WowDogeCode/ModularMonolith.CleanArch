@@ -17,19 +17,19 @@ namespace Products.Application.Services
 
         public async Task<List<ProductInventorySnapshotDto>> GetProductInventorySnapshotsAsync(List<int> productIds, CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(new GetProductInventorySnapshotsQuery { ProductIds = productIds }, cancellationToken);
+            var response = await _mediator.Send(new GetProductInventorySnapshotsQuery { ProductIds = productIds }, cancellationToken).ConfigureAwait(false);
 
             return response;
         }
         public async Task<bool> IncreaseStockAsync(int productId, short quantity, CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(new IncreaseStockCommand { ProductId = productId, Quantity = quantity }, cancellationToken);
+            var response = await _mediator.Send(new IncreaseStockCommand { ProductId = productId, Quantity = quantity }, cancellationToken).ConfigureAwait(false);
 
             return response;
         }
         public async Task<bool> ReduceStockAsync(int productId, short quantity, CancellationToken cancellationToken)
         {
-            var response = await _mediator.Send(new ReduceStockCommand { ProductId = productId, Quantity = quantity }, cancellationToken);
+            var response = await _mediator.Send(new ReduceStockCommand { ProductId = productId, Quantity = quantity }, cancellationToken).ConfigureAwait(false);
 
             return response;
         }

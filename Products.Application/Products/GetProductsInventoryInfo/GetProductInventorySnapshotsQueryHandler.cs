@@ -14,7 +14,7 @@ namespace Products.Application.Products.GetProductsInventoryInfo
 
         public async Task<List<ProductInventorySnapshotDto>> Handle(GetProductInventorySnapshotsQuery request, CancellationToken cancellationToken)
         {
-            var result = await _productReadRepository.GetProductInventorySnapshotsAsync(request.ProductIds, cancellationToken);
+            var result = await _productReadRepository.GetProductInventorySnapshotsAsync(request.ProductIds, cancellationToken).ConfigureAwait(false);
 
             return result;
         }

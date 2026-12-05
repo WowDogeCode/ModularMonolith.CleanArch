@@ -19,7 +19,7 @@ namespace Products.Infrastructure.Repositories
             var sql = SqlLoader.LoadSql("GetAllProductsAsync.sql");
 
             var result = await _dbConnection.QueryAsync<ProductDto>(
-                new CommandDefinition(sql, cancellationToken: cancellationToken));
+                new CommandDefinition(sql, cancellationToken: cancellationToken)).ConfigureAwait(false);
 
             return result.AsList();
         }
@@ -31,7 +31,7 @@ namespace Products.Infrastructure.Repositories
                 new CommandDefinition(
                     sql, 
                     new { ProductIds = productIds }, 
-                    cancellationToken: cancellationToken));
+                    cancellationToken: cancellationToken)).ConfigureAwait(false);
 
             return result.AsList();
         }

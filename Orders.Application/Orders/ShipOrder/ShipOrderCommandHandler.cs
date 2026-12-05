@@ -22,18 +22,18 @@ namespace Orders.Application.Orders.ShipOrder
 
         public async Task<ShipOrderResponseDto> Handle(ShipOrderCommand request, CancellationToken cancellationToken)
         {
-            var validationResult = await _validator.ValidateAsync(request, cancellationToken);
+            var validationResult = await _validator.ValidateAsync(request, cancellationToken).ConfigureAwait(false);
 
             if (!validationResult.IsValid)
                 throw new ValidationException(validationResult.Errors);
             
-            Order? order = await _orderRepository.GetByIdAsync(request.OrderId, cancellationToken);
+            Order? order = await _orderRepository.GetByIdAsync(request.OrderId, cancellationToken).ConfigureAwait(false);
 
             if (order == null)
                 throw new NotFoundException("Order not found");
 
             order.ShipOrder(DateTime.UtcNow);
-            await _unitOfWork.CommitAsync(cancellationToken);
+            await _unitOfWork.CommitAsync(cancellationToken).ConfigureAwait(false);
 
             return new ShipOrderResponseDto
             {

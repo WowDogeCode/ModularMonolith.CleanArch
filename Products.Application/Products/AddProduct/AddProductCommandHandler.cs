@@ -22,7 +22,7 @@ namespace Products.Application.Products.AddProduct
         public async Task<AddProductResponseDto> Handle(AddProductCommand request, CancellationToken cancellationToken)
         {
             // TEMP: Manual validation; switch to pipeline behavior later
-            var validationResult = await _validator.ValidateAsync(request, cancellationToken);
+            var validationResult = await _validator.ValidateAsync(request, cancellationToken).ConfigureAwait(false);
 
             if (!validationResult.IsValid)
             {

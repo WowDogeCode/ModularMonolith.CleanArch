@@ -35,7 +35,7 @@ namespace Products.Application.Products.AddProduct
         }
         private async Task<bool> BeUniqueName(string productName, CancellationToken cancellationToken)
         {
-            var productExists = await _productRepository.GetProductByName(productName, cancellationToken);
+            var productExists = await _productRepository.GetProductByName(productName, cancellationToken).ConfigureAwait(false);
 
             return productExists == null ? true : false;
         }

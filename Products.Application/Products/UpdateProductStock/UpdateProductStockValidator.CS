@@ -1,5 +1,4 @@
 ﻿using FluentValidation;
-using Products.Application.Abstraction.Repositories;
 
 namespace Products.Application.Products.UpdateProductStock
 {

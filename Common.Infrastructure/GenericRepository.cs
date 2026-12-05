@@ -13,11 +13,11 @@ namespace Common.Infrastructure
 
         public async Task AddAsync(T entity, CancellationToken cancellationToken)
         {
-            await _context.AddAsync(entity, cancellationToken);
+            await _context.AddAsync(entity, cancellationToken).ConfigureAwait(false);
         }
         public async Task DeleteAsync(int entityId, CancellationToken cancellationToken)
         {
-            T? entityToDelete = await _context.FindAsync<T>(entityId, cancellationToken);
+            T? entityToDelete = await _context.FindAsync<T>(entityId, cancellationToken).ConfigureAwait(false);
 
             if (entityToDelete != null)
             {
@@ -26,7 +26,7 @@ namespace Common.Infrastructure
         }
         public async Task<T?> GetByIdAsync(int entityId, CancellationToken cancellationToken)
         {
-            T? entity = await _context.Set<T>().FindAsync(entityId, cancellationToken);
+            T? entity = await _context.Set<T>().FindAsync(entityId, cancellationToken).ConfigureAwait(false);
 
             return entity;
         }
