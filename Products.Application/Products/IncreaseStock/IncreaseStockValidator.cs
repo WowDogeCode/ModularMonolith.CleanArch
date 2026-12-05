@@ -10,8 +10,8 @@ namespace Products.Application.Products.IncreaseStock
                 .GreaterThan(0)
                 .WithMessage("Product id must be greater than 0");
 
-            RuleFor(x => (int)x.Quantity)
-                .GreaterThan(0)
+            RuleFor(x => x.Quantity)
+                .GreaterThan((short)0)
                 .WithMessage("Quantity must be greater than 0");
         }
     }

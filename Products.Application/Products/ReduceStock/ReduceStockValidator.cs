@@ -12,7 +12,7 @@ namespace Products.Application.Products.ReduceStock
 
             RuleFor(x => x.Quantity)
                 .GreaterThan((short)0)
-                .WithMessage("Quantity value must be greater than 0");
+                .WithMessage("Quantity must be greater than 0");
         }
     }
 }
