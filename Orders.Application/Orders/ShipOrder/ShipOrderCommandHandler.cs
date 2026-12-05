@@ -1,4 +1,5 @@
 ﻿using Common.Application.Abstraction;
+using Common.Application.Exceptions;
 using FluentValidation;
 using MediatR;
 using Orders.Application.Abstraction.Repositories;
@@ -29,7 +30,7 @@ namespace Orders.Application.Orders.ShipOrder
             Order? order = await _orderRepository.GetByIdAsync(request.OrderId, cancellationToken);
 
             if (order == null)
-                throw new Exception("Order not found");
+                throw new NotFoundException("Order not found");
 
             order.ShipOrder(DateTime.UtcNow);
             await _unitOfWork.CommitAsync(cancellationToken);

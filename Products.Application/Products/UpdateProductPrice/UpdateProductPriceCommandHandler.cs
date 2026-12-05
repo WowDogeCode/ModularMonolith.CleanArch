@@ -1,4 +1,5 @@
 ﻿using Common.Application.Abstraction;
+using Common.Application.Exceptions;
 using FluentValidation;
 using MediatR;
 using Products.Application.Abstraction.Repositories;
@@ -29,9 +30,7 @@ namespace Products.Application.Products.UpdateProductPrice
             var product = await _productRepository.GetByIdAsync(request.ProductId, cancellationToken);
 
             if (product == null)
-            {
-                throw new Exception("Product not found");
-            }
+                throw new NotFoundException("Product not found");
 
             product.UpdatePrice(request.Price);
             await _unitOfWork.CommitAsync(cancellationToken);
